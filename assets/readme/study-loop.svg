@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">AARAGATE study loop</title>
+  <desc id="desc">A conceptual illustration showing study material moving through text extraction and question validation into a practice set for review. This is not a product screenshot.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset="1" stop-color="#f2ede4"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#25292d"/>
+      <stop offset="1" stop-color="#171a1d"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#b8aa96" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="520" rx="28" fill="#f3f0ea"/>
+  <rect width="1200" height="520" rx="28" fill="url(#grid)"/>
+  <path d="M28 1h1144a27 27 0 0 1 27 27v464a27 27 0 0 1-27 27H28A27 27 0 0 1 1 492V28A27 27 0 0 1 28 1Z" fill="none" stroke="#d7cdbf"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="58" y="65" fill="#7a7064" font-size="12" font-weight="700" letter-spacing="2.2">THE AARAGATE STUDY LOOP</text>
+    <text x="58" y="98" fill="#1a1d1f" font-size="23" font-weight="650" letter-spacing="-.5">From source material to deliberate practice.</text>
+    <text x="1140" y="66" text-anchor="end" fill="#7a7064" font-size="11" font-weight="600" letter-spacing="1.2">CONCEPTUAL ILLUSTRATION · NOT A SCREENSHOT</text>
+
+    <!-- Study source -->
+    <rect x="58" y="145" width="262" height="270" rx="18" fill="url(#paper)" stroke="#d8cfc2"/>
+    <rect x="80" y="169" width="45" height="54" rx="9" fill="#faece7"/>
+    <path d="M94 181h16v26H94zM98 187h9m-9 5h9m-9 5h6" fill="none" stroke="#b83a22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="188" fill="#81776b" font-size="10" font-weight="700" letter-spacing="1.5">YOUR MATERIAL</text>
+    <text x="140" y="209" fill="#262c30" font-size="16" font-weight="650">A study PDF</text>
+    <path d="M82 251h205M82 269h185M82 287h198M82 305h150" stroke="#d7cfc4" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 340h205" stroke="#e5ded4"/>
+    <circle cx="91" cy="371" r="9" fill="#dff0ec"/>
+    <path d="m87 371 3 3 5-6" fill="none" stroke="#0d665c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="109" y="375" fill="#4a5258" font-size="11" font-weight="600">Private to your account</text>
+
+    <!-- Extraction and context path -->
+    <path d="M337 279h74m0 0 12-10m-12 10 12 10" fill="none" stroke="#a99b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="368" cy="279" r="4" fill="#b83a22"/>
+    <rect x="438" y="191" width="138" height="176" rx="18" fill="#fffefa" stroke="#d8cfc2"/>
+    <rect x="459" y="214" width="40" height="40" rx="12" fill="#faece7"/>
+    <path d="M470 226h18m-18 7h18m-18 7h12" stroke="#b83a22" stroke-width="2" stroke-linecap="round"/>
+    <text x="459" y="280" fill="#81776b" font-size="9" font-weight="700" letter-spacing="1.2">EXTRACT</text>
+    <text x="459" y="301" fill="#262c30" font-size="14" font-weight="650">Readable text</text>
+    <text x="459" y="323" fill="#6a6258" font-size="10">Pages become</text>
+    <text x="459" y="339" fill="#6a6258" font-size="10">searchable chunks.</text>
+
+    <path d="M591 279h44m0 0 12-10m-12 10 12 10" fill="none" stroke="#a99b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Knowledge graph -->
+    <rect x="649" y="191" width="138" height="176" rx="18" fill="#fffefa" stroke="#d8cfc2"/>
+    <circle cx="718" cy="246" r="11" fill="#b83a22"/>
+    <circle cx="682" cy="221" r="6" fill="#d7a94b"/>
+    <circle cx="755" cy="221" r="6" fill="#0d665c"/>
+    <circle cx="682" cy="271" r="6" fill="#0d665c"/>
+    <circle cx="755" cy="271" r="6" fill="#d7a94b"/>
+    <path d="m688 225 21 15m18 0 22-15m-48 18-14 22m43-22 14 22" fill="none" stroke="#aaa08f" stroke-width="2"/>
+    <text x="670" y="305" fill="#81776b" font-size="9" font-weight="700" letter-spacing="1.2">GROUND</text>
+    <text x="670" y="327" fill="#262c30" font-size="14" font-weight="650">Relevant context</text>
+    <text x="670" y="347" fill="#6a6258" font-size="10">Source-backed, when</text>
+    <text x="670" y="361" fill="#6a6258" font-size="10">a document is selected.</text>
+
+    <path d="M802 279h40m0 0 12-10m-12 10 12 10" fill="none" stroke="#a99b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Generated practice -->
+    <rect x="856" y="145" width="286" height="270" rx="18" fill="url(#ink)"/>
+    <text x="881" y="178" fill="#d5c9b9" font-size="10" font-weight="700" letter-spacing="1.4">PRACTICE · REVIEW · IMPROVE</text>
+    <text x="881" y="211" fill="#fffefa" font-size="19" font-weight="650">A question set</text>
+    <rect x="881" y="230" width="236" height="105" rx="12" fill="#2c3033" stroke="#45494b"/>
+    <text x="898" y="254" fill="#f3f0ea" font-size="11" font-weight="600">MCQ  /  MSQ  /  NAT</text>
+    <path d="M898 273h172" stroke="#55595a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M898 289h143" stroke="#55595a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="898" y="306" width="112" height="18" rx="9" fill="#0d665c"/>
+    <path d="m908 315 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="922" y="319" fill="#fff" font-size="8" font-weight="700" letter-spacing=".8">STRUCTURE CHECKED</text>
+    <path d="M881 357h236" stroke="#45494b"/>
+    <circle cx="892" cy="382" r="9" fill="#ffc76b"/>
+    <path d="m888 382 3 3 5-6" fill="none" stroke="#25292d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="910" y="386" fill="#e8e1d7" font-size="11" font-weight="600">Submit, see your score, review why</text>
+  </g>
+</svg>
