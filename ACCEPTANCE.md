@@ -8,9 +8,7 @@ Status against the v2.0 master build prompt.
 > the counts in them are stale (e.g. "83 tests / 9 files" is now **256 tests /
 > 23 files**).
 >
-> For the current, measured state of this repository read
-> `docs/DEVELOPMENT-STATUS.md` and `docs/CONTINUATION-CHECKPOINT.md`. Current
-> gates (2026-09-19, committed tree): `tsc` **PASS** · lint **0 errors** ·
+> Gates recorded on 2026-09-19 (committed tree): `tsc` **PASS** · lint **0 errors** ·
 > `npm test` **256/256** · contrast **68 pairs PASS** · Playwright **37 passed /
 > 1 flaky** · §2.7 strict perf budget **not met at 4× on the development host**.
 >

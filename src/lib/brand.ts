@@ -6,8 +6,8 @@
  * disclaimers. Screens import these instead of hard-coding strings, so a
  * rename is one edit rather than a grep.
  *
- * Honesty contract (see docs/AARAGATE-UI-AUDIT.md §8): this file also records
- * which primary areas are actually implemented. `PRIMARY_AREAS` is consumed by
+ * Honesty contract: this file also records which primary areas are actually
+ * implemented. `PRIMARY_AREAS` is consumed by
  * navigation, and anything with `implemented: false` must not be routed —
  * a nav link to a page with no data model behind it is a broken promise.
  */
@@ -57,7 +57,7 @@ export interface PrimaryArea {
   label: string;
   /** Route, or null when the area has no route yet. */
   href: string | null;
-  /** `false` ⇒ do not render a link. See docs/AARAGATE-UI-AUDIT.md §8.1. */
+  /** `false` ⇒ do not render a link. */
   implemented: boolean;
   blurb: string;
 }

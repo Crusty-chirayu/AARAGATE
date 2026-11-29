@@ -18,9 +18,10 @@ describe("Edge CORS allowlist", () => {
     expect(corsHeaders("https://example.invalid")["Access-Control-Allow-Origin"]).toBeUndefined();
   });
   it("allows an exact configured origin", async () => {
-    const { corsHeaders } = await cors("http://localhost:3000, https://test.example.invalid");
+    const { corsHeaders } = await cors("http://localhost:3000, https://test.example.invalid, https://aaragate.onrender.com");
     expect(corsHeaders("http://localhost:3000")["Access-Control-Allow-Origin"]).toBe("http://localhost:3000");
     expect(corsHeaders("https://test.example.invalid").Vary).toBe("Origin");
+    expect(corsHeaders("https://aaragate.onrender.com")["Access-Control-Allow-Origin"]).toBe("https://aaragate.onrender.com");
   });
   it("rejects unknown origins before processing and handles allowed preflights", async () => {
     const { preflight } = await cors("http://localhost:3000");

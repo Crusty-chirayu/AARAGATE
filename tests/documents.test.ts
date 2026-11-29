@@ -8,7 +8,7 @@
  * prompt-injection fence in the practice-generator source.
  *
  * NOT covered (runtime-unavailable here): real RLS, Storage bucket policies,
- * Edge Function execution — see docs/SUPABASE-RUNTIME-VERIFICATION.md.
+ * Edge Function execution against a live Supabase project.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

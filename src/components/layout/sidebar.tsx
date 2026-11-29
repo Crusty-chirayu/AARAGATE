@@ -53,7 +53,7 @@ import { popIn, SPRING, tEnter } from "@/lib/motion";
  * Only routes this application can actually serve appear here. Mock tests remain
  * absent — they exist in the IA (see `PRIMARY_AREAS` in `@/lib/brand`) but have
  * no timed-exam model behind them, and a nav link to a page that cannot answer
- * is a broken promise (docs/AARAGATE-UI-AUDIT.md §8.1).
+ * is a broken promise.
  *
  * Practice, its attempt history and the analysis screen are present because they
  * are implemented: practice config, MCQ/MSQ/NAT answering, GATE-rules scoring

@@ -27,7 +27,7 @@ a backend is involved):
 | Unit tests | `npm test` | **PASS — 256 tests / 23 files** |
 | Token contrast | `node scripts/contrast.mjs` | **PASS — 68 pairs** |
 | Playwright E2E | `npx playwright test --workers=1` | **37 passed / 1 flaky** (5.0m) |
-| §2.7 perf budget | `PERF_STRICT=1 npx playwright test e2e/perf.spec.ts` | **NOT MET at 4× on this machine** — report-only by default; see `docs/CONTINUATION-CHECKPOINT.md` |
+| §2.7 perf budget | `PERF_STRICT=1 npx playwright test e2e/perf.spec.ts` | **NOT MET at 4× on this machine** — report-only by default |
 
 **Not release-ready.** The Supabase-dependent surfaces (private document
 ingestion, retrieval, RLS/Storage policies) are **unit-tested against mocks
