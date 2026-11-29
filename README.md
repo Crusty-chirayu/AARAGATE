@@ -106,15 +106,16 @@ Model output is treated as untrusted input. A generated question must satisfy th
 
 ```mermaid
 flowchart TD
-    Request["Topic or selected document"] --> Generate["AI provider generates candidates"]
-    Generate --> Parse["Parse structured response"]
-    Parse --> Contract["Check question type, options, key, and numeric range"]
-    Contract --> Semantics["Check internal consistency and source evidence"]
-    Semantics --> Decision{"Enough usable questions?"}
-    Decision -->|"Yes"| Persist["Persist validated candidates"]
-    Decision -->|"No, first pass"| Retry["One corrective retry with rejection reasons"]
-    Retry --> Generate
-    Decision -->|"Still short or unusable"| Outcome["Keep only valid candidates and report a shortfall, or return an error"]
+    A["Topic or selected document"] --> B["Generate candidates"]
+    B --> C["Validate structure, options, keys, and numeric ranges"]
+    C --> D["Check semantics and source evidence"]
+    D --> E{"Complete valid set?"}
+    E -->|"Yes"| F["Persist validated questions"]
+    E -->|"No"| G["Retry once with rejection reasons"]
+    G --> H["Validate retry output"]
+    H --> I{"Any valid candidates?"}
+    I -->|"Yes"| J["Persist accepted questions and report shortfall"]
+    I -->|"No"| K["Return an error; do not substitute sample questions"]
 ```
 
 These checks establish structure and internal consistency—not that an AI-generated answer is factually correct. Review the explanation and confirm important material against a trusted source.
