@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">AARAGATE system architecture</title>
+  <desc id="desc">The browser talks to Supabase Auth and row-level secured data, while authenticated Edge Functions handle provider calls, document processing, and server-owned quiz submissions.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#b8aa96" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="520" rx="28" fill="#f3f0ea"/>
+  <rect width="1200" height="520" rx="28" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="518" rx="27" fill="none" stroke="#d7cdbf"/>
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="58" y="64" fill="#7a7064" font-size="12" font-weight="700" letter-spacing="2">04 / SYSTEM ARCHITECTURE</text>
+    <text x="58" y="101" fill="#1a1d1f" font-size="25" font-weight="650">A small client. Clear trust boundaries.</text>
+
+    <rect x="58" y="154" width="246" height="280" rx="18" fill="#fffefa" stroke="#d8cfc2"/>
+    <text x="82" y="185" fill="#81776b" font-size="10" font-weight="700" letter-spacing="1.4">CLIENT</text>
+    <rect x="82" y="205" width="198" height="88" rx="12" fill="#1a1d1f"/>
+    <text x="102" y="237" fill="#fffefa" font-size="15" font-weight="650">Next.js · React</text>
+    <text x="102" y="263" fill="#c4baa8" font-size="11">Product UI · session</text>
+    <rect x="82" y="315" width="198" height="82" rx="12" fill="#faece7"/>
+    <text x="102" y="347" fill="#9e2b17" font-size="12" font-weight="700">NO PROVIDER KEYS</text>
+    <text x="102" y="371" fill="#59636a" font-size="10">in the browser bundle</text>
+
+    <path d="M322 294h50m0 0 12-10m-12 10 12 10" fill="none" stroke="#a99b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="348" cy="294" r="4" fill="#b83a22"/>
+
+    <rect x="390" y="138" width="474" height="312" rx="22" fill="#e7e1d7" stroke="#d3c9bb"/>
+    <text x="416" y="171" fill="#81776b" font-size="10" font-weight="700" letter-spacing="1.4">SUPABASE PROJECT</text>
+
+    <rect x="416" y="193" width="196" height="86" rx="13" fill="#fffefa" stroke="#d8cfc2"/>
+    <text x="436" y="224" fill="#262c30" font-size="14" font-weight="650">Auth + Postgres</text>
+    <text x="436" y="249" fill="#59636a" font-size="11">Session · RLS · RPCs</text>
+
+    <rect x="632" y="193" width="206" height="86" rx="13" fill="#fffefa" stroke="#d8cfc2"/>
+    <text x="652" y="224" fill="#262c30" font-size="14" font-weight="650">Private Storage</text>
+    <text x="652" y="249" fill="#59636a" font-size="11">Owner-scoped PDFs</text>
+
+    <rect x="416" y="305" width="422" height="116" rx="13" fill="#1a1d1f"/>
+    <text x="440" y="337" fill="#d5c9b9" font-size="10" font-weight="700" letter-spacing="1.4">EDGE FUNCTIONS · DENO</text>
+    <text x="440" y="366" fill="#fffefa" font-size="13" font-weight="650">Chat · document processing · practice</text>
+    <text x="440" y="392" fill="#c4baa8" font-size="11">Authenticate requests · call models · persist safely</text>
+
+    <path d="M882 294h50m0 0 12-10m-12 10 12 10" fill="none" stroke="#a99b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="950" y="193" width="196" height="150" rx="18" fill="#1a1d1f"/>
+    <text x="974" y="225" fill="#d5c9b9" font-size="10" font-weight="700" letter-spacing="1.3">MODEL LAYER</text>
+    <text x="974" y="258" fill="#fffefa" font-size="14" font-weight="650">Provider adapter</text>
+    <text x="974" y="284" fill="#c4baa8" font-size="10">OpenRouter · Groq</text>
+    <text x="974" y="303" fill="#c4baa8" font-size="10">Cerebras · Gemini</text>
+    <rect x="974" y="316" width="126" height="4" rx="2" fill="#b83a22"/>
+
+    <text x="58" y="478" fill="#81776b" font-size="11">AI API keys stay server-side. User data is scoped by Supabase policies; quiz answers are evaluated against server-owned keys.</text>
+  </g>
+</svg>

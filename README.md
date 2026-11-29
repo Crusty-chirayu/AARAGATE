@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="./assets/readme/aaragate-mark.svg" width="64" height="64" alt="AARAGATE arch-and-ascent mark" />
+  <img src="./assets/readme/aaragate-mark.svg" width="72" height="72" alt="AARAGATE arch-and-ascent mark" />
   <h1>AARAGATE</h1>
-  <p><strong>Turn what you study into what you can solve.</strong></p>
-  <p>An AI-assisted study workspace for GATE aspirants: bring your material, build a practice set, and learn from every attempt.</p>
+  <p><strong>From technical material to rigorous GATE mastery.</strong></p>
+  <p>A focused study workspace for learning from your sources, practising with intent, and understanding every attempt.</p>
   <p>
-    <a href="https://aaragate.onrender.com/"><strong>Open AARAGATE ↗</strong></a>
+    <a href="https://aaragate.onrender.com/"><strong>Open AARAGATE</strong></a>
     &nbsp;·&nbsp;
-    <a href="#how-it-works">How it works</a>
+    <a href="#workflows-in-motion">Explore the workflows</a>
     &nbsp;·&nbsp;
     <a href="#run-it-locally">Run it locally</a>
   </p>
@@ -19,155 +19,140 @@
   </p>
 </div>
 
-<p align="center">
-  <img src="./assets/readme/study-loop.svg" width="100%" alt="Conceptual illustration of study material moving through text extraction and question validation into a practice set for review; not a product screenshot." />
-</p>
+> **A note on AI:** generated questions and explanations can be wrong. Validation checks structure and selected-source evidence; they do not prove that an answer is factually correct. Use AARAGATE as a study aid and verify important material against trusted references.
 
-<p align="center"><sub>Bring a source. Practise with intent. Review the reasoning. The illustration above is a workflow concept, not a screenshot.</sub></p>
+## What AARAGATE is
 
-> AARAGATE is an independent study tool. AI-generated practice is a learning aid, not an official GATE question or a guarantee of factual correctness. Verify answers against trusted material.
+AARAGATE brings study conversations, source material, practice attempts, and review into one workspace. Ask for help with a concept, work from a topic or selected PDF, answer MCQ/MSQ/NAT questions, then inspect the score and explanations.
 
-## Contents
+This repository contains both a local demo path and Supabase-backed flows. Features that require authentication, storage, database functions, or an AI provider need those services configured; a demo preview is not a production session or a security boundary.
 
-- [What AARAGATE does](#what-aaragate-does)
-- [The study loop](#the-study-loop)
-- [How it works](#how-it-works)
-- [Question quality and scoring](#question-quality-and-scoring)
-- [Security and data boundaries](#security-and-data-boundaries)
-- [Technology](#technology)
-- [Run it locally](#run-it-locally)
-- [Checks](#checks)
-- [Project map](#project-map)
-- [Known boundaries](#known-boundaries)
-- [Contributing and license](#contributing-and-license)
-
-## What AARAGATE does
-
-Preparation often spans scattered notes, PDFs, practice questions, and score sheets. AARAGATE brings those parts into one study loop: keep your conversations and material together, turn a topic or your own document into practice, then review the result and the worked explanations.
-
-It is built to support a student's own study process—not to replace course material, claim exam authority, or make decisions about a learner's future.
+| Study mode | What it is for |
+|---|---|
+| **Private tutor** | Stream a study conversation, ask for a derivation, or attach study material. |
+| **Shared study rooms** | Bring a batch together with member roles, presence, reactions, and room-level AI controls. |
+| **Source-based study** | Upload a private PDF, inspect extracted pages, and use selected text as practice context. |
+| **Practice and review** | Work MCQ/MSQ/NAT sets, submit an attempt, and inspect its marks and explanations. |
 
 ## The study loop
 
-| 01 · Learn | 02 · Practise | 03 · Review |
-|---|---|---|
-| Ask the AI study assistant in a private conversation or study room. Upload a PDF and inspect its extracted text. | Generate a topic-based or document-grounded practice set with MCQ, MSQ, and NAT questions. | Submit answers, inspect the score and per-question explanations, then use attempt history and analysis to spot patterns. |
+<p align="center">
+  <img src="./assets/readme/animations/study-loop.gif" width="100%" alt="Animated four-step study loop: bring a source, extract context, build validated practice, then review the attempt." />
+</p>
 
-### A closer look
+<p align="center"><sub>If animation is unavailable, <a href="./assets/readme/study-loop.svg">open the static workflow illustration</a>. The <a href="./assets/readme/animations.html">editable HTML animation source</a> is included with the README assets.</sub></p>
 
-- **Study conversations:** one-to-one chats and shared rooms, with streaming AI replies and support for study attachments.
-- **Your PDFs:** upload a private PDF, follow its processing status, and view the text that could be extracted.
-- **Practice generation:** choose a branch, subject, topic, difficulty, and question mix; optionally ground generation in a ready document.
-- **A real review loop:** continue an attempt, submit it, inspect each verdict and explanation, and revisit previous attempts.
+## Workflows in motion
 
-## How it works
+Each loop below illustrates a real application flow. These are original workflow diagrams, not recordings of a user's account.
 
-### From PDF to practice
+### 1 · Your document, your context
 
-PDFs are stored in a private Supabase bucket. The authenticated document processor extracts selectable text into page-labelled chunks. A ready document can be read in the app and selected as context for grounded practice.
+<p align="center">
+  <img src="./assets/readme/animations/document-flow.gif" width="100%" alt="Animated document workflow: upload a private PDF, verify access and limits, extract selectable text, and read page-labelled context." />
+</p>
 
-```mermaid
-flowchart LR
-    A["Upload PDF"] --> B["Private storage"]
-    B --> C["Authenticated processing"]
-    C --> D["Extract selectable text"]
-    D --> E["Page-labelled chunks"]
-    E --> F["Read or use as practice context"]
-```
+<p align="center"><sub><a href="./assets/readme/pdf-ingestion.svg">Static PDF workflow SVG</a> · PDF size and page limits apply; scanned pages are not OCR'd.</sub></p>
 
-### Application architecture
+PDFs use private storage and authenticated processing. Extracted text keeps page references so a document can be read in the app or selected as practice context. A page without selectable text is reported as incomplete rather than silently treated as understood.
 
-```mermaid
-flowchart LR
-    Student["Student"]
-    Browser["Next.js app<br/>React + TypeScript"]
-    Auth["Supabase Auth"]
-    Data["Postgres<br/>row-level security"]
-    Files["Private PDF storage"]
-    Edge["Supabase Edge Functions<br/>Deno"]
-    Models["Configured AI provider"]
+### 2 · Validate before a question becomes practice
 
-    Student --> Browser
-    Browser <-->|"Sign in / session"| Auth
-    Browser <-->|"User-scoped data"| Data
-    Browser <-->|"Upload / read own PDFs"| Files
-    Browser -->|"Authenticated requests"| Edge
-    Edge -->|"Verify caller and access data"| Auth
-    Edge <-->|"Process documents / persist attempts"| Data
-    Edge <-->|"Read owned source files"| Files
-    Edge <-->|"Chat and question generation"| Models
-```
+<p align="center">
+  <img src="./assets/readme/animations/question-checks.gif" width="100%" alt="Animated question checks: treat model output as untrusted, validate its type and answer structure, check available source evidence, and keep only valid items." />
+</p>
 
-The browser handles the product UI. Supabase Auth identifies the student; database policies scope access to user-owned data. Edge Functions handle provider-backed work and server-owned quiz operations. Provider credentials belong in Supabase's server-side secret configuration, never in the browser bundle.
+<p align="center"><sub><a href="./assets/readme/question-quality.svg">Static question-validation SVG</a></sub></p>
 
-## Question quality and scoring
+Question candidates are checked against the supported MCQ, MSQ, and NAT shapes, including options, answer keys, and numeric ranges. When a document is selected, quoted source evidence is checked against its text. Invalid output can receive one corrective retry; validation still cannot guarantee factual correctness.
 
-Model output is treated as untrusted input. A generated question must satisfy the application's structured question contract: supported type, valid options and answer keys for MCQ/MSQ, valid numeric ranges for NAT, and mechanical semantic checks such as answer/explanation consistency where the pattern is verifiable. For document-grounded practice, quoted evidence must match the selected source. Invalid output is rejected with reasons rather than silently coerced into a plausible-looking question. Generation permits one corrective retry; it is bounded, not an open-ended loop.
+### 3 · Study together, on your terms
 
-```mermaid
-flowchart TD
-    A["Topic or selected document"] --> B["Generate candidates"]
-    B --> C["Validate structure, options, keys, and numeric ranges"]
-    C --> D["Check semantics and source evidence"]
-    D --> E{"Complete valid set?"}
-    E -->|"Yes"| F["Persist validated questions"]
-    E -->|"No"| G["Retry once with rejection reasons"]
-    G --> H["Validate retry output"]
-    H --> I{"Any valid candidates?"}
-    I -->|"Yes"| J["Persist accepted questions and report shortfall"]
-    I -->|"No"| K["Return an error; do not substitute sample questions"]
-```
+<p align="center">
+  <img src="./assets/readme/animations/study-room.gif" width="100%" alt="Animated collaborative study-room flow: join a shared room, discuss with peers, choose off, mention-only, or automatic AI assistance, then follow a streamed tutor explanation." />
+</p>
 
-These checks establish structure and internal consistency—not that an AI-generated answer is factually correct. Review the explanation and confirm important material against a trusted source.
+<p align="center"><sub><a href="./assets/readme/study-room-flow.svg">Static study-room workflow SVG</a></sub></p>
 
-| Type | Correct | Incorrect | Unanswered |
+Rooms support member roles, presence, reactions, a shared topic, and three AI postures: **off**, **mention-only**, and **automatic**. In mention-only mode, the tutor joins when someone calls it into the discussion.
+
+### 4 · Attempt, submit, understand
+
+<p align="center">
+  <img src="./assets/readme/animations/scoring-review.gif" width="100%" alt="Animated assessment workflow: answer without seeing the key, submit responses for server-side scoring, then review the score and explanations." />
+</p>
+
+<p align="center"><sub><a href="./assets/readme/assessment-loop.svg">Static assessment workflow SVG</a></sub></p>
+
+In Supabase-backed mode, the answer key stays server-side while a paper is in progress. Submitted responses are scored against the stored paper and the review shows per-question verdicts and explanations. The no-backend demo uses sample content and does not provide this server-side boundary.
+
+| Question | Correct | Incorrect | Unanswered |
 |---|---:|---:|---:|
-| MCQ | Awarded marks | One-third mark penalty | 0 |
-| MSQ | Awarded marks for an exact set match | 0 | 0 |
-| NAT | Awarded marks when within the inclusive accepted range | 0 | 0 |
+| 1-mark MCQ | +1 mark | −1/3 mark | 0 |
+| 2-mark MCQ | +2 marks | −2/3 mark | 0 |
+| MSQ | Full marks for an exact match | 0; no partial credit | 0 |
+| NAT | Full marks within the accepted range | 0 | 0 |
 
-In Supabase-backed mode, the answer key is kept server-side while a paper is in progress; submission is evaluated against that stored paper. The no-backend demo mode is an interactive preview and does not provide the same server-side boundary.
+These are marking rules, not a rank or percentile prediction.
 
-## Security and data boundaries
+## Inside the product
 
-- **Authentication:** application routes require a signed-in profile; AI and document-processing Edge Function requests verify the caller's Supabase session.
-- **Private documents:** document rows, extracted chunks, and stored PDFs are owner-scoped. The documents bucket is private.
-- **Answer keys:** in Supabase mode, generated papers are persisted server-side, and scoring happens through the database-backed submission flow.
-- **Provider secrets:** model API keys are read by server-side Edge Functions. Do not put them in `NEXT_PUBLIC_*` variables or commit them.
-- **Moderation:** AI chat checks user input and generated replies; when an external moderation service is configured, its failure is handled fail-closed.
+<table>
+  <tr>
+    <td width="50%" align="center"><strong>Start with a clear study path</strong></td>
+    <td width="50%" align="center"><strong>See the marking rules up front</strong></td>
+  </tr>
+  <tr>
+    <td><img src="./assets/readme/screenshots/landing-hero.webp" width="100%" alt="Public AARAGATE landing page introduction, captured from the live site." /></td>
+    <td><img src="./assets/readme/screenshots/scoring-rules.webp" width="100%" alt="Public AARAGATE scoring section showing MCQ, MSQ, and NAT marking examples." /></td>
+  </tr>
+</table>
+
+<p align="center"><sub>These are captures of public pages, not fabricated product mockups. The app and its deployment may evolve independently.</sub></p>
+
+## Architecture and data boundaries
+
+<p align="center">
+  <img src="./assets/readme/architecture.svg" width="100%" alt="Architecture diagram: the Next.js browser app connects to Supabase Auth, row-level secured Postgres, private storage, and authenticated Deno Edge Functions that call configured AI providers." />
+</p>
+
+The browser owns the interface, not provider credentials. Authenticated Edge Functions handle provider-backed work; Supabase Auth, database policies, private storage, and database functions enforce the backend data path.
+
+<p align="center">
+  <img src="./assets/readme/security-boundaries.svg" width="100%" alt="Three security boundaries: verify signed-in identity, scope rows and files to their owner or room, and keep provider credentials and quiz answer keys on the server." />
+</p>
+
+Security properties depend on using the configured Supabase-backed path. Do not put model-provider keys in `NEXT_PUBLIC_*` variables or commit them.
 
 ## Technology
 
-| Layer | Technologies |
+| Area | Stack |
 |---|---|
-| Web application | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
-| Product UI | Framer Motion, Lucide, React Markdown |
+| Web app | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Interface | Framer Motion, Lucide, React Markdown |
 | Backend | Supabase Auth, PostgreSQL, Row Level Security, Storage, Realtime, Edge Functions |
 | Edge runtime | Deno |
-| Model providers | OpenRouter, Groq, Cerebras, and Gemini through an OpenAI-compatible provider layer |
+| AI providers | OpenRouter, Groq, Cerebras, and Gemini through a provider adapter |
 | Quality checks | Vitest, Playwright, ESLint, TypeScript, Deno tests |
 
 ## Run it locally
 
-### Prerequisites
+### Requirements
 
 - Node.js and npm
-- For Edge Function checks: Deno
-- A Supabase project and a server-side model provider key only if you want to exercise the live backend
+- Deno for Edge Function tests
+- A Supabase project and a server-side model-provider key to exercise backend-backed AI flows
 
 ```bash
 git clone https://github.com/Crusty-chirayu/AARAGATE.git
 cd AARAGATE
 npm ci
-```
-
-To explore the UI without a backend, start in demo mode:
-
-```bash
 npm run dev
 ```
 
-With no valid Supabase frontend settings, the app uses local demo data, a sample practice bank, and a simulated assistant. For the Supabase-backed app, copy [.env.example](./.env.example) to `.env.local` and fill in the public project settings:
+The app can run in local demo mode without Supabase credentials. Demo content and simulated AI are for exploring the UI only.
+
+To configure Supabase, copy the example file and set the public client values:
 
 ```powershell
 Copy-Item .env.example .env.local
@@ -179,17 +164,15 @@ Or, in a Unix-like shell:
 cp .env.example .env.local
 ```
 
-| Variable | Where | Purpose |
+| Setting | Location | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | `.env.local` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `.env.local` | Public Supabase client key |
-| `AI_PROVIDER` | Supabase Function secrets, optional | Provider selection: `openrouter` (default), `groq`, `cerebras`, or `gemini` |
-| `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `GEMINI_API_KEY` | Supabase Function secrets | Set the key for the selected provider; never expose it to the client |
-| `AI_MODEL`, `AI_PRACTICE_MODEL` | Supabase Function secrets, optional | Override the chat or practice model |
+| `AI_PROVIDER` | Supabase Function secrets | `openrouter` (default), `groq`, `cerebras`, or `gemini` |
+| `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `GEMINI_API_KEY` | Supabase Function secrets | Credential for the selected provider |
+| `AI_MODEL`, `AI_PRACTICE_MODEL` | Supabase Function secrets | Optional chat and practice model overrides |
 
-The [`.env.example`](./.env.example) file includes configuration notes. Configure Edge Function secrets in Supabase, not in `.env.local`. Do not commit local environment files.
-
-The deployed app is available at **[aaragate.onrender.com](https://aaragate.onrender.com/)**. The host may show a startup screen while the service wakes.
+Provider credentials belong in Supabase Function secrets, not `.env.local` or the browser bundle. See [`.env.example`](./.env.example) for setup notes.
 
 ## Checks
 
@@ -201,45 +184,44 @@ npm run lint
 npm test
 npm run test:a11y
 npm run test:contrast
-npm run test:e2e:install
 npm run test:e2e
 npm run test:edge
 npm run build
 ```
 
-`npm run test:e2e:install` installs the Playwright Chromium browser. `npm run test:edge` requires Deno. The [CI workflow](./.github/workflows/ci.yml) runs type checking, lint, unit tests, contrast checks, a production build, Playwright, and selected Deno Edge Function checks. These commands describe available checks; they are not a claim that every external service or production integration has been live-tested.
+`npm run test:edge` requires Deno. Playwright may need its browser installed with `npm run test:e2e:install`. The [CI workflow](./.github/workflows/ci.yml) runs the repository's configured checks; listing a command here is not a claim that it has been run against every external service.
 
 ## Project map
 
 ```text
 src/
-  app/                 Public pages and signed-in study routes
-  components/          Chat, practice, navigation, and shared UI
-  lib/                 Study, quiz, data-access, and Supabase logic
+  app/                 Landing pages, auth, and study workspace routes
+  components/          Study UI, landing sections, and shared components
+  lib/                 Practice validation, scoring, data access, and Supabase clients
 supabase/
   functions/           Authenticated server-side workflows
-  migrations/          Database schema and policy changes
-tests/                 Unit and integration coverage
+  migrations/          Database schema, functions, and policies
+tests/                 Unit, accessibility, and integration tests
 e2e/                   Playwright browser tests
-scripts/               Local validation and maintenance scripts
+assets/readme/         Original README diagrams, screenshots, and animations
 ```
 
-## Known boundaries
+## Boundaries worth knowing
 
-- PDF uploads are limited to 10 MB and 200 pages. Extraction reads selectable text; scanned/image-only pages are not OCR'd. A document with pages that have no extractable text is marked incomplete.
-- AI-generated practice may contain factual errors even when its structure and reasoning checks pass. Confirm important answers independently.
-- Demo mode uses local demo data, a sample practice bank, and a simulated assistant; it is not a substitute for configuring Supabase and an AI provider.
+- PDF extraction reads selectable text; it does not OCR scans. Uploads are limited to 10 MB and 200 pages.
+- AI output can be inaccurate even when it passes schema and source-evidence checks. Verify important material independently.
+- Demo mode uses local sample content and simulated AI; it is not equivalent to a configured Supabase deployment.
 - AARAGATE is an independent study project and is not affiliated with or endorsed by GATE or an exam authority.
+- Deployment availability and feature rollout can differ from the code in this repository.
 
 ## Contributing and license
 
-Found an issue or have an improvement? Open a [GitHub issue](https://github.com/Crusty-chirayu/AARAGATE/issues) or submit a pull request with a concise description and relevant checks.
+Found a problem or have an improvement? Open a [GitHub issue](https://github.com/Crusty-chirayu/AARAGATE/issues) or submit a pull request with a concise description and the checks you ran.
 
-There is currently no `LICENSE` file in this repository; no open-source license is stated.
+There is currently no `LICENSE` file in this repository, so no open-source license is stated.
 
 <div align="center">
-  <br />
-  <img src="./assets/readme/aaragate-mark.svg" width="36" height="36" alt="" />
+  <img src="./assets/readme/aaragate-mark.svg" width="40" height="40" alt="" />
   <p><strong>Study from your sources. Practise with intention.</strong></p>
   <p><a href="https://aaragate.onrender.com/">Open AARAGATE</a> · <a href="https://github.com/Crusty-chirayu/AARAGATE">Explore the repository</a></p>
 </div>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AARAGATE workflow animation source</title>
+<style>
+:root{color-scheme:light;--paper:#f3f0ea;--card:#fffefa;--ink:#1a1d1f;--muted:#59636a;--quiet:#81776b;--line:#d8cfc2;--red:#b83a22;--red-soft:#faece7;--teal:#0d665c;--teal-soft:#dff0ec;--gold:#ffc76b}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:grid;place-items:center}
+.scene{position:relative;width:960px;height:500px;overflow:hidden;padding:38px 42px;background:linear-gradient(135deg,#fffefa 0%,var(--paper) 100%);isolation:isolate}
+.scene:before{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#b8aa9617 1px,transparent 1px),linear-gradient(90deg,#b8aa9617 1px,transparent 1px);background-size:28px 28px;content:""}
+.scene:after{position:absolute;inset:0;z-index:-1;border:1px solid #d7cdbf;border-radius:22px;content:""}
+.scene[hidden]{display:none}
+.brand{display:flex;align-items:center;gap:8px;color:var(--quiet);font-size:10px;font-weight:750;letter-spacing:1.6px}
+.mark{display:grid;width:22px;height:22px;place-items:center;border-radius:7px;background:var(--red);color:white;font-family:Georgia,serif;font-size:14px;font-weight:700}
+.eyebrow{margin-top:19px;color:var(--red);font-size:10px;font-weight:750;letter-spacing:1.8px}
+h1{margin:9px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:600;letter-spacing:-.7px;line-height:1.15}
+.subtitle{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:55px}
+.card{position:relative;min-height:151px;padding:17px 15px 14px;border:1px solid var(--line);border-radius:15px;background:#fffefaed;animation:focus 4.8s steps(1,end) infinite}
+.card:nth-child(1){animation-delay:0s}
+.card:nth-child(2){animation-delay:1.2s}
+.card:nth-child(3){animation-delay:2.4s}
+.card:nth-child(4){animation-delay:3.6s}
+@keyframes focus{0%,19%{transform:translateY(-4px);border-color:var(--red);box-shadow:0 12px 30px #b83a2220}20%,100%{transform:translateY(0);border-color:var(--line);box-shadow:0 2px 6px #1a1d1f08}}
+.card-head{display:flex;align-items:center;justify-content:space-between}
+.number{color:var(--quiet);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:700}
+.token{display:grid;min-width:36px;height:25px;place-items:center;padding:0 7px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:9px;font-weight:800;letter-spacing:.5px}
+.card h2{margin:16px 0 0;font-size:15px;font-weight:700;letter-spacing:-.2px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+.route{position:relative;height:3px;margin:17px 15px 0;border-radius:3px;background:#d7cdbf}
+.route:before{position:absolute;inset:0 auto 0 0;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--teal));content:""}
+.cursor{position:absolute;top:-4px;left:0;width:11px;height:11px;border:2px solid white;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #b83a2230;animation:travel 4.8s linear infinite}
+@keyframes travel{to{left:calc(100% - 11px)}}
+.route-labels{display:flex;justify-content:space-between;margin:9px 14px 0;color:var(--quiet);font-size:9px;font-weight:700;letter-spacing:.9px}
+.footer{position:absolute;right:42px;bottom:25px;left:42px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:13px;border-top:1px solid #d8cfc2;color:var(--quiet);font-size:10px}
+.footer strong{color:var(--ink);font-weight:650}
+@media(prefers-reduced-motion:reduce){.card,.cursor{animation:none}}
+</style>
+</head>
+<body>
+<main class="scene" id="study" hidden>
+  <div class="brand"><span class="mark">A</span> AARAGATE <span>·</span> STUDY LOOP</div>
+  <div class="eyebrow">01 / FROM SOURCE TO PRACTICE</div>
+  <h1>Turn a study session into a learning loop.</h1>
+  <p class="subtitle">A source, an assistant, a practice set, and a review that tells you what to revisit.</p>
+  <div class="steps">
+    <article class="card"><div class="card-head"><span class="number">01</span><span class="token">PDF</span></div><h2>Bring a source</h2><p>Private study material or a topic you choose.</p></article>
+    <article class="card"><div class="card-head"><span class="number">02</span><span class="token">READ</span></div><h2>Extract context</h2><p>Selectable text is kept with its page reference.</p></article>
+    <article class="card"><div class="card-head"><span class="number">03</span><span class="token">CHECK</span></div><h2>Build practice</h2><p>MCQ, MSQ, and NAT candidates pass validation.</p></article>
+    <article class="card"><div class="card-head"><span class="number">04</span><span class="token">REVIEW</span></div><h2>Learn from it</h2><p>Submit, inspect the score, revisit the reasoning.</p></article>
+  </div>
+  <div class="route"><span class="cursor"></span></div><div class="route-labels"><span>LEARN</span><span>UNDERSTAND</span><span>PRACTISE</span><span>REFLECT</span></div>
+  <div class="footer"><span><strong>One workspace.</strong> A clearer next step.</span><span>AI practice is a study aid; verify important answers.</span></div>
+</main>
+<main class="scene" id="documents" hidden>
+  <div class="brand"><span class="mark">A</span> AARAGATE <span>·</span> DOCUMENT PATH</div>
+  <div class="eyebrow">02 / PRIVATE DOCUMENT INGESTION</div>
+  <h1>Your material moves through a bounded path.</h1>
+  <p class="subtitle">Authenticated upload, ownership checks, selectable-text extraction, page-labelled context.</p>
+  <div class="steps">
+    <article class="card"><div class="card-head"><span class="number">01</span><span class="token">PDF</span></div><h2>Upload</h2><p>A private file associated with your account.</p></article>
+    <article class="card"><div class="card-head"><span class="number">02</span><span class="token">AUTH</span></div><h2>Check access</h2><p>Caller, ownership, file type, and size.</p></article>
+    <article class="card"><div class="card-head"><span class="number">03</span><span class="token">TEXT</span></div><h2>Extract pages</h2><p>Selectable text only; scans are not OCR'd.</p></article>
+    <article class="card"><div class="card-head"><span class="number">04</span><span class="token">READY</span></div><h2>Use context</h2><p>Read the extraction or select it for practice.</p></article>
+  </div>
+  <div class="route"><span class="cursor"></span></div><div class="route-labels"><span>UPLOAD</span><span>AUTHORIZE</span><span>EXTRACT</span><span>READ</span></div>
+  <div class="footer"><span><strong>Limits:</strong> 10 MB · 200 pages.</span><span>Pages without selectable text are marked incomplete.</span></div>
+</main>
+<main class="scene" id="questions" hidden>
+  <div class="brand"><span class="mark">A</span> AARAGATE <span>·</span> QUESTION QUALITY</div>
+  <div class="eyebrow">03 / VALIDATE BEFORE USE</div>
+  <h1>A generated question has to earn its place.</h1>
+  <p class="subtitle">Strict structure and internal checks. Source evidence is checked when a document is selected.</p>
+  <div class="steps">
+    <article class="card"><div class="card-head"><span class="number">01</span><span class="token">AI</span></div><h2>Generate</h2><p>Model output starts as untrusted input.</p></article>
+    <article class="card"><div class="card-head"><span class="number">02</span><span class="token">SHAPE</span></div><h2>Check format</h2><p>Question type, options, key, and ranges.</p></article>
+    <article class="card"><div class="card-head"><span class="number">03</span><span class="token">PROVE</span></div><h2>Check consistency</h2><p>Answer, explanation, and source evidence.</p></article>
+    <article class="card"><div class="card-head"><span class="number">04</span><span class="token">PASS</span></div><h2>Keep valid items</h2><p>Reject bad output; one bounded retry.</p></article>
+  </div>
+  <div class="route"><span class="cursor"></span></div><div class="route-labels"><span>CANDIDATE</span><span>STRUCTURE</span><span>CONSISTENCY</span><span>ACCEPT</span></div>
+  <div class="footer"><span><strong>Validation is not fact-checking.</strong></span><span>Confirm important answers against trusted material.</span></div>
+</main>
+<main class="scene" id="scoring" hidden>
+  <div class="brand"><span class="mark">A</span> AARAGATE <span>·</span> ATTEMPT &amp; REVIEW</div>
+  <div class="eyebrow">04 / SCORE AFTER SUBMISSION</div>
+  <h1>The answer key stays server-side until you submit.</h1>
+  <p class="subtitle">In Supabase-backed mode, responses are evaluated against the stored paper and reviewed per question.</p>
+  <div class="steps">
+    <article class="card"><div class="card-head"><span class="number">01</span><span class="token">TRY</span></div><h2>Answer</h2><p>Your choices are visible; the key is not.</p></article>
+    <article class="card"><div class="card-head"><span class="number">02</span><span class="token">SEND</span></div><h2>Submit</h2><p>Send responses for server-side evaluation.</p></article>
+    <article class="card"><div class="card-head"><span class="number">03</span><span class="token">SCORE</span></div><h2>Apply marking</h2><p>GATE rules determine marks and deductions.</p></article>
+    <article class="card"><div class="card-head"><span class="number">04</span><span class="token">LEARN</span></div><h2>Review</h2><p>See verdicts, score, and explanations.</p></article>
+  </div>
+  <div class="route"><span class="cursor"></span></div><div class="route-labels"><span>ATTEMPT</span><span>SUBMIT</span><span>EVALUATE</span><span>REVIEW</span></div>
+  <div class="footer"><span><strong>Demo mode is a local preview.</strong></span><span>It does not provide the same server-side boundary.</span></div>
+</main>
+<main class="scene" id="room" hidden>
+  <div class="brand"><span class="mark">A</span> AARAGATE <span>·</span> SHARED STUDY ROOM</div>
+  <div class="eyebrow">05 / LEARN TOGETHER</div>
+  <h1>One room. A group that chooses when AI joins.</h1>
+  <p class="subtitle">Invite your batch, discuss a problem, and call the tutor in when the room is ready.</p>
+  <div class="steps">
+    <article class="card"><div class="card-head"><span class="number">01</span><span class="token">JOIN</span></div><h2>Enter the room</h2><p>Invite links and member roles keep a batch together.</p></article>
+    <article class="card"><div class="card-head"><span class="number">02</span><span class="token">PEERS</span></div><h2>Work it out</h2><p>Discuss questions with presence and reactions.</p></article>
+    <article class="card"><div class="card-head"><span class="number">03</span><span class="token">@AI</span></div><h2>Choose a posture</h2><p>Off, mention-only, or automatic assistance.</p></article>
+    <article class="card"><div class="card-head"><span class="number">04</span><span class="token">STREAM</span></div><h2>Follow the reasoning</h2><p>Bring the assistant into the thread for help.</p></article>
+  </div>
+  <div class="route"><span class="cursor"></span></div><div class="route-labels"><span>INVITE</span><span>DISCUSS</span><span>MENTION</span><span>UNDERSTAND</span></div>
+  <div class="footer"><span><strong>Your room, your AI posture.</strong></span><span>AI replies can be incorrect; verify important claims.</span></div>
+</main>
+<script>
+const name = new URLSearchParams(location.search).get("scene") || "study";
+const active = document.getElementById(name) || document.getElementById("study");
+active.hidden = false;
+document.title = `AARAGATE · ${name}`;
+</script>
+</body>
+</html>

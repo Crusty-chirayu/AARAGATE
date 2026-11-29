@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">AARAGATE security boundaries</title>
+  <desc id="desc">Three boundaries protect user data: signed-in identity, row-level and storage ownership, and server-only AI credentials and quiz answer keys.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#b8aa96" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="520" rx="28" fill="#f3f0ea"/>
+  <rect width="1200" height="520" rx="28" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="518" rx="27" fill="none" stroke="#d7cdbf"/>
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="58" y="64" fill="#7a7064" font-size="12" font-weight="700" letter-spacing="2">05 / DATA BOUNDARIES</text>
+    <text x="58" y="101" fill="#1a1d1f" font-size="25" font-weight="650">Access follows identity. Secrets stay server-side.</text>
+
+    <g transform="translate(58 154)">
+      <rect width="328" height="246" rx="18" fill="#fffefa" stroke="#d8cfc2"/>
+      <circle cx="58" cy="58" r="27" fill="#faece7"/>
+      <path d="M58 42v14m0 0a10 10 0 1 0 10 10" fill="none" stroke="#b83a22" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="58" cy="56" r="4" fill="#b83a22"/>
+      <text x="100" y="54" fill="#81776b" font-size="10" font-weight="700" letter-spacing="1.4">01 · IDENTITY</text>
+      <text x="24" y="118" fill="#262c30" font-size="17" font-weight="650">Signed-in sessions</text>
+      <text x="24" y="148" fill="#59636a" font-size="12">AI and document-processing requests</text>
+      <text x="24" y="168" fill="#59636a" font-size="12">verify the Supabase caller.</text>
+      <path d="M24 195h280" stroke="#dfd8cc"/>
+      <text x="24" y="222" fill="#9e2b17" font-size="10" font-weight="700" letter-spacing="1">AUTHENTICATE BEFORE WORK</text>
+    </g>
+
+    <g transform="translate(436 154)">
+      <rect width="328" height="246" rx="18" fill="#fffefa" stroke="#d8cfc2"/>
+      <circle cx="58" cy="58" r="27" fill="#dff0ec"/>
+      <path d="M58 38 75 45v13c0 12-7 20-17 25-10-5-17-13-17-25V45z" fill="none" stroke="#0d665c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="m50 58 6 6 11-13" fill="none" stroke="#0d665c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="100" y="54" fill="#81776b" font-size="10" font-weight="700" letter-spacing="1.4">02 · OWNERSHIP</text>
+      <text x="24" y="118" fill="#262c30" font-size="17" font-weight="650">Rows and files stay scoped</text>
+      <text x="24" y="148" fill="#59636a" font-size="12">Document records, extracted chunks,</text>
+      <text x="24" y="168" fill="#59636a" font-size="12">and private PDFs are owner-scoped.</text>
+      <path d="M24 195h280" stroke="#dfd8cc"/>
+      <text x="24" y="222" fill="#0d665c" font-size="10" font-weight="700" letter-spacing="1">RLS + PRIVATE STORAGE</text>
+    </g>
+
+    <g transform="translate(814 154)">
+      <rect width="328" height="246" rx="18" fill="#1a1d1f"/>
+      <circle cx="58" cy="58" r="27" fill="#303638"/>
+      <rect x="47" y="52" width="22" height="20" rx="4" fill="none" stroke="#ffc76b" stroke-width="3"/>
+      <path d="M51 52v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#ffc76b" stroke-width="3" stroke-linecap="round"/>
+      <text x="100" y="54" fill="#d5c9b9" font-size="10" font-weight="700" letter-spacing="1.4">03 · SERVER</text>
+      <text x="24" y="118" fill="#fffefa" font-size="17" font-weight="650">Keys and answer keys</text>
+      <text x="24" y="148" fill="#c4baa8" font-size="12">Provider credentials stay in Edge</text>
+      <text x="24" y="168" fill="#c4baa8" font-size="12">Functions; quiz keys stay server-side.</text>
+      <path d="M24 195h280" stroke="#45494b"/>
+      <text x="24" y="222" fill="#ffc76b" font-size="10" font-weight="700" letter-spacing="1">NOT SENT TO THE BROWSER</text>
+    </g>
+
+    <text x="58" y="456" fill="#81776b" font-size="11">Security statements describe the Supabase-backed path. Demo mode is a local preview, not a production security boundary.</text>
+  </g>
+</svg>
